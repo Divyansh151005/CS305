@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam BackgroundColor transparent
+skinparam NodeBackgroundColor #1a1a1a
+skinparam NodeBorderColor #F4A460
+skinparam NodeFontColor #FFFFFF
+skinparam ArrowColor #F4A460
+
+title SPB Library System - Deployment Diagram
+
+node "User's Device" <<Mobile / PC>> {
+    [Web Browser]
+}
+
+node "Cloud Platform" <<DigitalOcean VPS>> {
+    node "Web Server" as WebSvr {
+        [Spring Boot / Django App]
+    }
+    
+    node "Database Server" as DBSvr {
+        database "MySQL Database"
+    }
+}
+
+node "External Services" {
+    [Static UPI QR Provider]
+}
+
+[Web Browser] -- WebSvr : HTTPS (Port 443)
+WebSvr -- DBSvr : SQL Connection (Port 3306)
+WebSvr -- [Static UPI QR Provider] : fetch QR
+
+@enduml

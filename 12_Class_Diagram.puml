@@ -1,0 +1,63 @@
+@startuml
+!theme plain
+skinparam BackgroundColor transparent
+skinparam ClassBackgroundColor #1a1a1a
+skinparam ClassBorderColor #00FF7F
+skinparam ClassFontColor #FFFFFF
+skinparam AttributeFontColor #FFFFFF
+skinparam MethodFontColor #FFFFFF
+skinparam ArrowColor #00FF7F
+
+title SPB Library System - Class Diagram
+
+class User {
+    - int userID
+    - String name
+    - String role
+    - String phoneNumber
+    + login()
+    + register()
+}
+
+class Member {
+    - Date registrationDate
+    - float currentFine
+    - List<Reservation> activeReservations
+    + browseCatalog()
+    + requestReserve()
+}
+
+class Book {
+    - String isbn
+    - String title
+    - String author
+    - String status
+    - float mrp
+    + updateStatus()
+    + getDetails()
+}
+
+class Transaction {
+    - int transactionID
+    - Date issueDate
+    - Date dueDate
+    - Date returnDate
+    + calculateFine()
+    + markAsReturned()
+}
+
+class Reservation {
+    - int reservationID
+    - Timestamp startTime
+    - Timestamp expiryTime
+    + isExpired()
+    + cancel()
+}
+
+User <-- Member : extends
+Member "1" -- "0..*" Transaction : makes
+Member "1" -- "0..2" Reservation : owns
+Book "1" -- "0..1" Transaction : part of
+Book "1" -- "0..1" Reservation : part of
+
+@enduml

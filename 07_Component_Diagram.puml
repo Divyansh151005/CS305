@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+title SPB Library System - Component Diagram
+
+package "User Interface Layer" {
+    [Responsive Web Frontend] <<Component>>
+    [Barcode Scanner Service] <<Service>>
+}
+
+package "Application Logic Layer" {
+    [Catalog Controller]
+    [Reservation Manager]
+    [Fine Engine]
+    [Identity Manager]
+}
+
+database "MySQL_PostgreSQL" {
+    folder "Data Layer" {
+        [Books Table]
+        [Members Table]
+        [Transactions Table]
+        [Reservations Table]
+    }
+}
+
+[Responsive Web Frontend] --> [Catalog Controller]
+[Responsive Web Frontend] --> [Identity Manager]
+[Barcode Scanner Service] --> [Catalog Controller]
+
+[Catalog Controller] --> [Books Table]
+[Reservation Manager] --> [Reservations Table]
+[Reservation Manager] --> [Books Table]
+[Fine Engine] --> [Transactions Table]
+[Identity Manager] --> [Members Table]
+
+@enduml

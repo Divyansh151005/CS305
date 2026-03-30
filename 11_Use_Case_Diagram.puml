@@ -1,0 +1,50 @@
+@startuml
+!theme plain
+skinparam BackgroundColor transparent
+skinparam ArrowColor #FFD700
+skinparam ActorBorderColor #FFD700
+skinparam UseCaseBorderColor #FFD700
+skinparam UseCaseBackgroundColor #1a1a1a
+skinparam UseCaseFontColor #FFFFFF
+skinparam ActorFontColor #FFFFFF
+
+title SPB Library System - Detailed Use Case Diagram
+
+left to right direction
+
+actor "Library Member" as Member
+actor "Mr. Sharma (Admin)" as Admin
+actor "Rohan (Staff)" as Staff
+
+package "SPB System" {
+    usecase "Register Account" as UC1
+    usecase "Search Catalog" as UC2
+    usecase "Reserve Book (24h)" as UC3
+    usecase "View Fine Balance" as UC4
+    
+    usecase "Issue/Return Book" as UC5
+    usecase "Calculate Fines" as UC6
+    usecase "Mark Book as Lost" as UC7
+    
+    usecase "Delete Member/Book" as UC8
+    usecase "Generate Sales Reports" as UC9
+    usecase "Manage Staff Permissions" as UC10
+}
+
+Member --> UC1
+Member --> UC2
+Member --> UC3
+Member --> UC4
+
+Staff --> UC5
+Staff --> UC6
+Staff --> UC7
+
+Admin --> UC8
+Admin --> UC9
+Admin --> UC10
+
+UC5 .> UC6 : <<include>>
+UC3 .> UC5 : <<extend>>
+
+@enduml

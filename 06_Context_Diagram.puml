@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+title SPB Library System - Context Diagram
+
+actor "Library Member" as Member
+actor "Mr. Sharma (Admin)" as Admin
+actor "Rohan (Staff)" as Staff
+
+package "SPB Library System" {
+    usecase "Search Catalog" as UC1
+    usecase "Reserve Book" as UC2
+    usecase "Issue/Return Book" as UC3
+    usecase "Manage Inventory" as UC4
+    usecase "Generate Reports" as UC5
+}
+
+Member --> UC1
+Member --> UC2
+Staff --> UC3
+Admin --> UC4
+Admin --> UC5
+
+note right of UC2
+  24h expiry logic 
+  is handled here.
+end note
+
+note bottom of Admin
+  Admin has full control 
+  including deletion.
+end note
+@enduml

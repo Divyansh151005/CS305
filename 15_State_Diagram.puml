@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam BackgroundColor transparent
+skinparam StateBackgroundColor #1a1a1a
+skinparam StateBorderColor #DA70D6
+skinparam StateFontColor #FFFFFF
+skinparam ArrowColor #DA70D6
+
+title State Transition Diagram: Book Lifecycle
+
+[*] --> Available : New Entry
+
+Available --> Reserved : Member clicks Reserve
+Reserved --> Available : 24h Timer Expires
+Reserved --> Borrowed : Member Picks Up
+
+Available --> Borrowed : Staff Issues Directly
+
+Borrowed --> Available : Returned On Time
+Borrowed --> Overdue : Due Date Passes
+
+Overdue --> Available : Fine Paid & Returned
+Borrowed --> Lost : Member Reports Lost
+Overdue --> Lost : Member Reports Lost
+
+Lost --> [*] : Removed from Catalog
+
+@enduml

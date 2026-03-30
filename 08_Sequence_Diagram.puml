@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+title Use Case: Reserving a Book (24h Expiry)
+
+actor Member
+boundary "Web UI" as UI
+control "Reservation Manager" as RM
+database "Database" as DB
+
+autonumber
+
+Member -> UI : Search for Book (ISBN: 0-1234)
+UI -> DB : checkAvailability(ISBN)
+DB --> UI : status: Available
+
+Member -> UI : clickReserve()
+UI -> RM : createReservation(MemberID, ISBN)
+
+activate RM
+RM -> DB : updateBookStatus(ISBN, 'Reserved')
+RM -> DB : insertReservation(MemberID, ISBN, startTime: now())
+RM --> UI : confirmSuccess(ExpiresIn: 24h)
+deactivate RM
+
+UI -> Member : Show "Reserved until Tomorrow 10 AM"
+
+... 24 Hours Later (System Check) ...
+
+[-> RM : cronJob()
+RM -> DB : findExpiredReservations()
+DB --> RM : List: [ResID: 101, ISBN: 0-1234]
+RM -> DB : updateBookStatus(0-1234, 'Available')
+RM -> DB : deleteReservation(101)
+RM -> UI : NotifyMember("Reservation Expired")
+
+@enduml

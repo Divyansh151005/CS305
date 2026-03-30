@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam BackgroundColor transparent
+skinparam ActivityBackgroundColor #1a1a1a
+skinparam ActivityBorderColor #FF4500
+skinparam ActivityFontColor #FFFFFF
+skinparam ArrowColor #FF4500
+skinparam DiamondBackgroundColor #333333
+skinparam DiamondBorderColor #FF4500
+skinparam DiamondFontColor #FFFFFF
+
+title Activity Diagram: Returning a Late Book
+
+start
+:Staff scans Return Barcode;
+:System fetches Transaction Data;
+:System checks Current Date;
+
+if (Date > Due Date?) then (Yes)
+  :Calculate Fine (10 INR/Day);
+  :Show Fine Amount on Screen;
+  :Staff collects Cash/UPI;
+  :Generate Transaction Receipt;
+else (No)
+  :Show "No Fine Due";
+endif
+
+:Update Book Status to 'Available';
+:Notify Next Person in Waitlist (if any);
+stop
+
+@enduml

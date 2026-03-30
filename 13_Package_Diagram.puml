@@ -1,0 +1,39 @@
+@startuml
+!theme plain
+skinparam BackgroundColor transparent
+skinparam PackageBackgroundColor #1a1a1a
+skinparam PackageBorderColor #00BFFF
+skinparam PackageFontColor #FFFFFF
+skinparam ArrowColor #00BFFF
+
+title SPB Library System - Package Diagram (Layered)
+
+package "Presentation Layer (UI)" {
+    [Web_Frontend]
+    [Mobile_Scan_UI]
+}
+
+package "Business Logic Layer" {
+    package "Core_Operations" {
+        [Catalog_Service]
+        [Circulation_Service]
+    }
+    package "Administrative_Tools" {
+        [Admin_Dashboard]
+        [Reporting_Engine]
+    }
+    package "Financial_Module" {
+        [Fine_Calculator]
+    }
+}
+
+package "Data Access Layer" {
+    [Database_Connector]
+}
+
+[Web_Frontend] ..> [Core_Operations] : uses
+[Admin_Dashboard] ..> [Administrative_Tools] : uses
+[Core_Operations] ..> [Financial_Module] : triggers
+[Core_Operations] ..> [Data Access Layer] : requests
+
+@enduml
