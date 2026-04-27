@@ -1,7 +1,7 @@
 # 03: HLD - Architectural Analysis
 
 **Course:** CS305 (Software Engineering)  
-**Author:** Rahul (2023CSB1119)  
+**Author:** 2023CSB1119
 
 ---
 

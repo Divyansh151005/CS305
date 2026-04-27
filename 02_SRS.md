@@ -2,7 +2,7 @@
 
 **Project:** SPB (Sharma Pustak Bhandar) Digital Library System  
 **Version:** 1.1 (Elaborated)  
-**Author:** Rahul (2023CSB1119)  
+**Author:** 2023CSB1119
 
 ---
 

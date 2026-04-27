@@ -1,7 +1,7 @@
 # 09: Design Rationale
 
 **Course:** CS305 (Software Engineering)  
-**Author:** Rahul (2023CSB1119)  
+**Author:** 2023CSB1119
 
 ---
 
